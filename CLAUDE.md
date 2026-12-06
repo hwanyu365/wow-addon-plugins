@@ -8,6 +8,8 @@ WoW 애드온 개발·배포용 Claude Code 플러그인 마켓플레이스.
 ## 절차 도구
 
 - `adk` 플러그인 스킬로 수행한다: `/adk:spec` → `/adk:tdd` → `/adk:verify` → `/adk:ship`, 배포는 `/adk:release`, 세션 종료 전 `/adk:handoff`
+  - `/adk:spec` 에서 받을 결정이 둘 이상이고 화면·동작이 바뀌는 제안이면 `/adk:decide` 결정 페이지로 묻는다
+- 소유자가 자리를 비우는 동안은 `/adk:auto 시작` 으로 완전 자동화 실행을 켠다 → 백로그와 검토로 찾은 항목을 묻지 않고 반복 처리하고, 검토 후 진행할 항목이 없거나 소유자가 `/adk:auto 종료` 를 지시하면 멈춘다. 시작은 소유자 지시만이다
 - 세션 인계 파일은 main 클론의 `.adk/handoff.md` 다. 세션 시작 시 adk 플러그인 hook 이 내용을 컨텍스트에 넣는다
 - 로컬 전용 설정(JDK 경로 등 환경변수)은 `.claude/settings.local.json` 에 둔다 (커밋하지 않음)
 
@@ -131,6 +133,10 @@ claude plugin validate plugins/curseforge --strict
   - 운영 환경·실사용 데이터 변경
   - 이 절(자율 범위)과 성숙도를 바꾸는 변경 → 저장소 소유자가 PR 을 직접 merge 한다 (agent 가 소유자 계정으로 만든 PR 은 본인 PR 이라 approve 할 수 없다)
 - 스펙 단계에서 예외에 걸리는지 판정한다 → 비용·Secrets 변경이 구현 중에 먼저 일어나지 않게 한다.
+- 완전 자동화 실행 중(`/adk:auto`, main 클론 `.adk/auto` 가 있음)에는 묻지 않는다 → 위 규칙 중 묻는 자리는 아래로 바꾼다
+  - 스펙에 없는 결정: 권장안을 고르고 스펙 설계 결정 표·PR 본문·실행 기록 이슈·handoff 에 남긴다
+  - 그 밖의 먼저 묻는 예외, 원칙과 충돌하는 스펙·계획, 소유자가 merge 해야 하는 PR, 권한 거부, 같은 TC 3번 실패, 리뷰 멈춤 기준을 넘은 Blocking·Should Fix: 그 이슈에 `needs-owner` 라벨과 사유를 남기고 다음 작업으로 간다
+  - 이슈마다 마지막 단계는 위 자율 범위 값대로다. 세션은 dontAsk 또는 auto 권한 모드여야 이어 간다 → 허용 목록 밖 호출을 dontAsk 는 묻지 않고 거부하고, auto 는 분류기가 허용·거부한다 (auto 에서는 허용 목록이 유일한 경계가 아니다)
 
 ## GIT
 
