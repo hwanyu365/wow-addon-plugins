@@ -57,7 +57,7 @@ jobs:
         with:
           python-version: "3.13"
       - if: steps.secret.outputs.ok == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - if: steps.secret.outputs.ok == 'true'
@@ -66,7 +66,7 @@ jobs:
           npm install -g "@anthropic-ai/claude-code@$(node -p "require('./.github/claude-code/package.json').dependencies['@anthropic-ai/claude-code']")"
           sudo install -m 0755 "$(readlink -f "$(command -v claude)")" /usr/local/bin/claude
       - if: steps.secret.outputs.ok == 'true'
-        uses: anthropics/claude-code-action@4d75e5f390ee76b2e09c1980ecc99ff3a2e088c8 # v1.0.275
+        uses: anthropics/claude-code-action@79726e053e92242dd7646f03bbe761ca2a2a6aa6 # v1.0.293
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # 파일 도구가 저장소 밖(러너의 자격 파일, /proc 의 환경 변수)을 읽지 못하게 한다.
